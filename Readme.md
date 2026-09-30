@@ -1,6 +1,6 @@
 # Aeroneitor
 
-Team Components:
+## Team Components:
   - Iván Gutiérrez García
   - Francisco Javier Garrido García
   - Alejandro Jordán Durán
