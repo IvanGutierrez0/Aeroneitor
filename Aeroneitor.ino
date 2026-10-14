@@ -40,6 +40,8 @@ void loop() {
     tello.land();
   }
 
+  Serial.println(mpu_getdir());
+
   delay(3000);
   i--;
 }
