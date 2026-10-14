@@ -10,7 +10,7 @@ Electronic Components:
   - Accelerometer: MPU6050
   - Dron: Tello (https://dl-cdn.ryzerobotics.com/downloads/Tello/201806mul/Tello%20User%20Manual%20V1.0_ES.pdf)
 
-Dron Ligth Meaning:
+Dron Light Meaning:
   - Estado Normales:
     - Alterna entre rojo, verde y amarillo, patrón: Parpadea. Encendiendo y realizando pruebas de autodiagnóstico
     - Verde, patrón: Parpadea dos veces de forma periódica. Sistema de posicionamiento visual activado
