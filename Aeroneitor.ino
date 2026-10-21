@@ -1,7 +1,11 @@
 #include "mpu.h"
 #include "drone.h"
 
-int i = 10;
+#define BUTTON 5
+
+bool isFlying = false;
+volatile bool interrupt = false;
+int velocidad = 50;
 
 void setup(void) {
   Serial.begin(115200);
@@ -9,39 +13,55 @@ void setup(void) {
 
   drone_setup();
 
-  Serial.println("Despegue");
-  tello.takeoff();
-  delay(5000);
-
   mpu_setup();
+
+  pinMode(BUTTON, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(BUTTON), xinterrupt, FALLING);
+
+  delay(3000);
+  Serial.println("Drone ready");
 }
 
 void loop() {
 
-  if(i > 0){
-    /*switch(mpu_getdir()){
-      case 'b':
-        tello.move_backward(5);
-      break;
-      case 'f':
-        tello.move_forward(5);
-      break;
-      case 'r':
-        tello.move_right(5);
-      break;
-      case 'l':
-        tello.move_left(5);
-      break;
-      case 'p':
-      break;
-    };*/
-    tello.move_forward(5);
-  }else{
-    tello.land();
+  if(interrupt){
+    if(isFlying == false){
+      tello.takeoff();
+      isFlying = true;
+      interrupt = false;
+    }else{
+      tello.land();
+      isFlying = false;
+      interrupt = false;
+    }
   }
+
+  switch(mpu_getdir()){
+    case 'b':
+      tello.send_rc_control(0, -velocidad, 0, 0);
+      //tello.move_back(30);
+    break;
+    case 'f':
+      tello.send_rc_control(0, velocidad, 0, 0);
+      //tello.move_forward(30);
+    break;
+    case 'r':
+      tello.send_rc_control(velocidad, 0, 0, 0);
+      //tello.move_right(30);
+    break;
+    case 'l':
+      tello.send_rc_control(-velocidad, 0, 0, 0);
+      //tello.move_left(30);
+    break;
+    case 'p':
+    break;
+  };
 
   Serial.println(mpu_getdir());
 
-  delay(3000);
-  i--;
+  delay(25);
+}
+
+void xinterrupt() {
+  interrupt = true;
 }

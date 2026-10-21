@@ -2,6 +2,7 @@
 #include <Arduino.h>
 
 Adafruit_MPU6050 mpu;
+int angulo_lec = 30;
 
 void mpu_setup () {
   Serial.println("Inicializando MPU6050...");
@@ -25,16 +26,16 @@ char mpu_getdir() {
 
   char direccion = 'p';
 
-  if (manoz < -45.0) {
+  if (manoz < -angulo_lec) {
     direccion = 'b';
   } 
-  else if (manoz > 45.0) {
+  else if (manoz > angulo_lec) {
     direccion = 'f';
   } 
-  else if (manox > 45.0) {
+  else if (manox > angulo_lec) {
     direccion = 'r';
   } 
-  else if (manox < -45.0) {
+  else if (manox < -angulo_lec) {
     direccion = 'l';
   }
 

@@ -4,6 +4,7 @@ using namespace TelloControl;
 
 const char* TELLO_SSID = "TELLO-FE5972";
 const char* TELLO_PASSWORD = "";  //"0TQDG5KEUBKS96";
+const int speed = 100;
 
 TelloESP32 tello;
 
@@ -19,10 +20,13 @@ TelloStatus drone_setup() {
   TelloStatus status = tello.connect(TELLO_SSID, TELLO_PASSWORD);
 
   if (status == TelloStatus::OK) {
-    Serial.println("Conecction successfull");   
+    Serial.println("Conecction successful\n");   
   } else {
-    Serial.println("Conecction error");   
+    Serial.println("Conecction error\n");
+    for(;;){;}; 
   }
+
+  tello.set_speed(speed);
 
   return status;
 }
