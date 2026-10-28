@@ -22,9 +22,9 @@ void setup(void) {
   pinMode(Takeoff, INPUT_PULLUP);
   pinMode(Subir, INPUT_PULLUP);
   pinMode(Bajar, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(Takeoff), xinterrupt, FALLING);
-  attachInterrupt(digitalPinToInterrupt(Subir), xinterrupt, FALLING);
-  attachInterrupt(digitalPinToInterrupt(Bajar), xinterrupt, FALLING);
+  attachInterrupt(digitalPinToInterrupt(Takeoff), takeoffxint, FALLING);
+  attachInterrupt(digitalPinToInterrupt(Subir), subirxint, FALLING);
+  attachInterrupt(digitalPinToInterrupt(Bajar), bajarxint, FALLING);
 
   delay(3000);
   Serial.println("Drone ready");
@@ -45,11 +45,11 @@ void loop() {
   }
 
   if(subirint){
-    tello.send_rc_control(0, 0, velocidad, 0);
+    tello.move_up(30);
   }
 
   if(bajarint){
-    tello.send_rc_control(0, 0, -velocidad, 0);
+    tello.move_down(30);
   }
 
   switch(mpu_getdir()){
