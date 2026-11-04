@@ -49,7 +49,7 @@ void loop() {
   }
 
   if(bajarint){
-    tello.move_down(30);
+    tello.move_down(50);
   }
 
   switch(mpu_getdir()){
