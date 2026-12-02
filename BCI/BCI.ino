@@ -14,11 +14,15 @@
 
 #include "BluetoothSerial.h"
 
+//Tasa de Baudios de la interfaz serie
+#define BAUD_RATE 115200
+
 //Códigos marcadores reservados por TGAM
 #define SYNC 0xAA
 #define EXCODE 0x55
+#define MULTIBYTE 0x80
 
-//Tamaño máximo de los datos de la  trama
+//Tamaño máximo de los datos de la trama
 #define MAX_PAYLOAD 170
 
 //Variables para la recepción de la trama
@@ -57,14 +61,14 @@ void parsePayload( unsigned char *payload, unsigned char pLength ) {
     //Obtenemos el código de la sección
     code = payload[bytesParsed++];
     
-    //En caso de ser 0x80, la sección contiene varios bytes de datos
-    if( code & 0x80 ) length = payload[bytesParsed++];
+    //Cambiar la longitud en caso de tener varios bytes
+    if( code & MULTIBYTE ) length = payload[bytesParsed++];
     else length = 1;
     
     //Mostramos en la terminal serie los datos obtenidos de la sección
     Serial.printf( "EXCODE level: %d CODE: 0x%02X length: %d\n", extendedCodeLevel, code, length );
     Serial.printf( "Data value(s):" );
-    for(int i=0; i<length; i++ ) {
+    for( int i=0; i<length; i++ ) {
       Serial.printf( " %02X", payload[bytesParsed+i] & 0xFF );
     }
     Serial.printf( "\n" );
@@ -75,56 +79,58 @@ void parsePayload( unsigned char *payload, unsigned char pLength ) {
 
 void setup() {
   //Inicializamos la interfaz serie con el ordenador
-  Serial.begin(115200);
-  while(!Serial);
+  Serial.begin(BAUD_RATE);
+  while( !Serial );
 
   //Inicializamos la interfaz Bluetooth con el módulo TGAM
-  SerialBT.setPin(HC05_PIN, strlen(HC05_PIN));
+  SerialBT.setPin( HC05_PIN, strlen(HC05_PIN) );
   
-  if (!SerialBT.begin("TGAM_Client", true)) {
-    Serial.println("BluetoothSerial failed");
-    while(1);
+  if ( !SerialBT.begin("TGAM_Client", true) ) {
+    Serial.println( "BluetoothSerial failed" );
+    while( true );
   }
 
   //Conectamos el ESP32 con el módulo TGAM
-  if (!SerialBT.connect(HC05_NAME)){
-    Serial.println("Bluetooth connection failed");
-    while(1);
+  if ( !SerialBT.connect(HC05_NAME) ){
+    Serial.println( "Bluetooth connection failed" );
+    while( true );
   }
 }
 
 void loop() {
   //Leeemos y comprobamos el primer preámbulo
-  if(SerialBT.available()){
+  if( SerialBT.available() ){
     uint8_t read = SerialBT.read();
     if( read == SYNC ){
+      
       //Leemos y comprobamos el segundo preámbulo
       while(!SerialBT.available());
       read = SerialBT.read();
       if( read == SYNC ){
+        
         //Leemos y guradamos el tamaño de trama
         do{
-          while(!SerialBT.available());
+          while( !SerialBT.available() );
           pLength = SerialBT.read();
-        }while(pLength == MAX_PAYLOAD);
+        }while( pLength == MAX_PAYLOAD );
 
         //Comprobamos que el tamaño de trama esté dentro de los límites
         if( pLength < MAX_PAYLOAD ){
+          
           //Leemos y almacenamos el resto de la trama
-          for(int i = 0; i < pLength; i++){
+          for( int i = 0; i < pLength; i++ ){
             while(!SerialBT.available());
             payload[i] = SerialBT.read();
           }
 
           //Calculamos la checksum de la trama recibida
           checksum = 0;
-          
-          for( i=0; i<pLength; i++ )checksum += payload[i];
+          for( int i=0; i<pLength; i++ )checksum += payload[i];
           
           checksum &= 0xFF;
           checksum = ~checksum & 0xFF;
 
-          //Leemos la checksum de la trama recibido
+          //Leemos la checksum de la trama recibida
           while( !SerialBT.available() );
           read = SerialBT.read();
           
