@@ -1,16 +1,13 @@
 # BCI TGAM para Esp32
----
 Este programa implementa tanto la **conexión Bluetooth** con el módulo TGAM como la
 **lectura y análisis** de las tramas enviadas por este.
 
 ## Plataforma:
----
 Este programa se ha desarrollado para un **Esp32 Wrover Module** y realiza la conexión
 con el módulo **Bluetooth Classic HC-05** que va soldado al **TGAM v1.0 Thinkgear**
 que realiza las lecturas de los valores para formar el EEG.
 
 ## Funcionamiento (Esquema general):
----
 El módulo TGAM lee las diferencias de potencial en la cabeza del usuario y prepara
 una trama con estos datos. Esta, se envía por una conexión serie mediante UART al
 módulo Bluetooth HC-05.
@@ -27,7 +24,6 @@ caracteres de control y formatea la salida por secciones dadas como `código: da
 A continuación se muestran los distintintos tipos de secciones.
 
 ## Bytecodes:
----
 Aquí esta la información necesaria para poder usar los datos proporcionados por el
 programa. Nótese que hay dos tipos tipos de códigos según la longitud en bytes de
 la sección de datos.
