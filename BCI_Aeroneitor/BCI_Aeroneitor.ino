@@ -1,6 +1,6 @@
 /**
 * Título:             BCI.ino
-* Platform:           ESP32 Wrover Module 
+* Plataforma:         ESP32 Wrover Module 
 * Desarrollado por:   Iván Gutiérrez García
 *
 * Fecha: 25/11/2026
