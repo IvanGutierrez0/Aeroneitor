@@ -23,7 +23,7 @@
 #define MIN_POINT   0         // Valor mínimo del joystick
 #define MID_POINT   2048      // Punto medio de mapeo joystick
 #define MAX_POINT   4095      // Valor máximo del joystick
-#define DEAD_ZONE   1500      // Zona muerta del joystick
+#define DEAD_ZONE   1024      // Zona muerta del joystick
 
 // Intervalo mínimo entre interrupciones
 #define INTERVALO_MIN_INT   1000
@@ -95,14 +95,14 @@ void loop() {
   int vel_yaw = 0;
 
   // Cálculo de la velocidad vertical y de yaw en función de la posición del joystick
-  //vel_ud = VELOCIDAD * map( xPosition, MIN_POINT, MAX_POINT, -1, 1 );
-  //vel_yaw = VELOCIDAD * map( yPosition, MIN_POINT, MAX_POINT, -1, 1 );
-  if (xPosition > MID_POINT + DEAD_ZONE || xPosition < MID_POINT - DEAD_ZONE) {
-    vel_ud = map(xPosition, MIN_POINT, MAX_POINT, -VELOCIDAD, VELOCIDAD);
+  //vel_ud = VELOCIDAD * map( yPosition, MIN_POINT, MAX_POINT, -1, 1 );
+  //vel_yaw = VELOCIDAD * map( xPosition, MIN_POINT, MAX_POINT, -1, 1 );
+  if (yPosition > MID_POINT + DEAD_ZONE || yPosition < MID_POINT - DEAD_ZONE) {
+    vel_ud = map(yPosition, MIN_POINT, MAX_POINT, -VELOCIDAD, VELOCIDAD);
   }
 
-  if (yPosition > MID_POINT + DEAD_ZONE || yPosition < MID_POINT - DEAD_ZONE) {
-    vel_yaw = map(yPosition, MIN_POINT, MAX_POINT, -VELOCIDAD, VELOCIDAD);
+  if (xPosition > MID_POINT + DEAD_ZONE || xPosition < MID_POINT - DEAD_ZONE) {
+    vel_yaw = map(xPosition, MIN_POINT, MAX_POINT, -VELOCIDAD, VELOCIDAD);
   }
 
   // Leer los valores de la MPU
