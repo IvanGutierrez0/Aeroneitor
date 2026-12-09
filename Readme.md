@@ -1,6 +1,6 @@
 # Aeroneitor
 
-Sistema de control para dron **DJI Tello** basado en **ESP32 WROVER**, combinando lectura de inclinación mediante un acelerómetro **MPU6050** (movimiento adelante/atrás e izquierda/derecha) y un **joystick con botón** (despegue/aterrizaje, altitud y guiñada/*yaw*)[cite: 1, 3, 4, 6].
+Sistema de control para dron **DJI Tello** basado en **ESP32 WROVER**, combinando lectura de inclinación mediante un acelerómetro **MPU6050** (movimiento adelante/atrás e izquierda/derecha) y un **joystick con botón** (despegue/aterrizaje, altitud y guiñada/*yaw*).
 
 ---
 
